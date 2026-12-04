@@ -46,14 +46,8 @@ const About = () => {
           <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
             Professional Summary
           </h3>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            I'm a software engineer who focuses on how systems work, not just on writing code. AI now writes much of the boilerplate, so the valuable skills are designing the system, understanding the trade-offs, and finding out why something breaks.
-          </p>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            At OTRES Technologies I've built Go/Fiber APIs with PostgreSQL and Redis, designed authentication and session flows, and led the Nuxt (Vue) frontend for Kaifinn, a mobile-first social app. I've also run performance audits to track down slow loads and rendering.
-          </p>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            Outside work, I run a home server with Docker, monitoring and local LLMs (Ollama), where I test how systems behave under real conditions. I use AI tools every day as part of how I build. That doesn't replace understanding the system: I'm the one who decides on the architecture, weighs the trade-offs, and debugs the problems the tools can't. Right now I'm growing into AI engineering, building with LLMs, RAG and agents.
+            Software engineer focused on system design, debugging, and engineering trade-offs. Builds Go/Fiber backends with PostgreSQL and Redis, plus Nuxt/Vue frontends, and works AI-assisted while still owning the architecture and the root-cause analysis. Runs a self-hosted homelab with Docker, monitoring, and local LLMs, and is moving into AI engineering.
           </p>
         </motion.div>
 
