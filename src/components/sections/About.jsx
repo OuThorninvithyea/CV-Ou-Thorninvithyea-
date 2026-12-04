@@ -47,14 +47,13 @@ const About = () => {
             Professional Summary
           </h3>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Full-stack Software Engineer building backend and frontend pieces of product
-            ideas: Go/Fiber APIs, PostgreSQL data models, auth/session flows, and
-            React/Vue interfaces.
+            I'm a software engineer who focuses on how systems work, not just on writing code. AI now writes much of the boilerplate, so the valuable skills are designing the system, understanding the trade-offs, and finding out why something breaks.
+          </p>
+          <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+            At OTRES Technologies I've built Go/Fiber APIs with PostgreSQL and Redis, designed authentication and session flows, and led the Nuxt (Vue) frontend for Kaifinn, a mobile-first social app. I've also run performance audits to track down slow loads and rendering.
           </p>
           <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            My expertise spans the full software development lifecycle — from requirements gathering
-            and system design to implementation, testing, and deployment. I thrive in agile
-            environments and continuously explore emerging technologies.
+            Outside work, I run a home server with Docker, monitoring and local LLMs (Ollama), where I test how systems behave under real conditions. I use AI tools every day as part of how I build. That doesn't replace understanding the system: I'm the one who decides on the architecture, weighs the trade-offs, and debugs the problems the tools can't. Right now I'm growing into AI engineering, building with LLMs, RAG and agents.
           </p>
         </motion.div>
 
