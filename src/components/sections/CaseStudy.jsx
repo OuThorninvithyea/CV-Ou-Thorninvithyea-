@@ -200,6 +200,29 @@ const CaseStudy = ({ study, onClose }) => {
             </ul>
           </section>
 
+          {study.links.video.src && (
+            <section>
+              <Label>Demo video</Label>
+              <div className="flex flex-col sm:flex-row gap-4 items-start">
+                <video
+                  src={study.links.video.src}
+                  poster={study.links.video.poster}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  controls
+                  preload="metadata"
+                  aria-label="Kaifinn demo: scrolling the public feed and opening a public post"
+                  className="w-[220px] rounded-[24px] border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800"
+                />
+                <p className="text-sm text-slate-600 dark:text-slate-400 sm:pt-2">
+                  {study.links.video.caption}
+                </p>
+              </div>
+            </section>
+          )}
+
           <section>
             <Label>Links</Label>
             <div className="flex flex-wrap items-center gap-2">
@@ -211,7 +234,7 @@ const CaseStudy = ({ study, onClose }) => {
               >
                 <ExternalLink size={12} /> Live site
               </a>
-              {study.links.video.url ? (
+              {study.links.video.url && (
                 <a
                   href={study.links.video.url}
                   target="_blank"
@@ -220,11 +243,6 @@ const CaseStudy = ({ study, onClose }) => {
                 >
                   <PlayCircle size={12} /> Demo video
                 </a>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                  <PlayCircle size={12} aria-hidden="true" />
-                  <Text>{study.links.video.placeholder}</Text>
-                </span>
               )}
               <span className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                 <Lock size={12} aria-hidden="true" /> {study.links.repoNote}

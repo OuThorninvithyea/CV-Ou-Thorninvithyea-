@@ -8,16 +8,14 @@ export const caseStudies = {
     title: "Kaifinn",
     oneLiner:
       "A mobile-first social app for users in Cambodia: feed, stories, posts, video, chat and calls.",
-    role: "Frontend developer, Nuxt (Vue) client [CONFIRM: exact title, e.g. 'led the Nuxt frontend']",
+    role: "Led the Nuxt frontend",
     company: "OTRES",
     dates: "[CONFIRM: start and end dates, e.g. 'Aug 2026 – Present']",
     hero: {
       // Put a screenshot at public/assets/kaifinn/feed.webp and set image to
       // "/assets/kaifinn/feed.webp". Use your own account; no other users' photos.
-      image: null,
-      alt: "Kaifinn feed on a phone",
-      placeholder:
-        "[CONFIRM: add a phone screenshot of the live feed from your own account]",
+      image: "/assets/kaifinn/feed.webp",
+      alt: "The public Kaifinn feed on a phone, with other users' photos and names blurred",
     },
     liveUrl: "https://kaifinn.com",
     problem:
@@ -86,8 +84,10 @@ export const caseStudies = {
       live: "https://kaifinn.com",
       repoNote: "Company code is private; details available on request.",
       video: {
-        url: null,
-        placeholder: "[CONFIRM: add a short demo video, 30 to 60 seconds]",
+        src: "/assets/kaifinn/demo.mp4",
+        poster: "/assets/kaifinn/demo-poster.jpg",
+        caption:
+          "26-second screen recording: scrolling the public feed, then opening a public post. Other users' photos and names are blurred.",
       },
     },
   },
