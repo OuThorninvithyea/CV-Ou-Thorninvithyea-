@@ -4,6 +4,7 @@ import { X, ExternalLink, Lock, PlayCircle, Monitor } from "lucide-react";
 import useFocusTrap from "../../hooks/useFocusTrap";
 import ArchitectureDiagram from "./ArchitectureDiagram";
 import MacBookMockup from "../ui/MacBookMockup";
+import FeatureGallery from "./FeatureGallery";
 
 const SPLIT = /(\[CONFIRM:[^\]]*\])/g;
 
@@ -154,6 +155,17 @@ const CaseStudy = ({ study, onClose }) => {
               ))}
             </div>
           </section>
+
+          {study.features?.length > 0 && (
+            <section>
+              <Label>Features</Label>
+              <FeatureGallery
+                features={study.features}
+                note={study.featuresNote}
+                Text={Text}
+              />
+            </section>
+          )}
 
           <section>
             <Label>Architecture</Label>

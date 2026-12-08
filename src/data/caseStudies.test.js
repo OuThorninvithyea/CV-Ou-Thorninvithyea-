@@ -38,12 +38,25 @@ describe("case studies", () => {
     expect(text).not.toMatch(/github\.com\/[^\s]*kaifinn-web/i);
     expect(text).not.toMatch(/kaifin\.me/i);
     expect(text).not.toMatch(/\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/);
-    expect(text).not.toMatch(/sentry_key|dsn=|ingest\.|token|password/i);
+    expect(text).not.toMatch(/sentry_key|dsn=|ingest\.|token|password\s*[:=]/i);
   });
 
   it("is linked from a project card that exists", () => {
     const card = projects.find((p) => p.caseStudy === "kaifinn");
     expect(card).toBeDefined();
     expect(card.github).toBeUndefined();
+  });
+
+  it("has a captioned screenshot for every feature, and the files exist", async () => {
+    const fs = await import("node:fs");
+    expect(study.features.length).toBeGreaterThan(0);
+    const ids = new Set();
+    study.features.forEach((f) => {
+      expect(ids.has(f.id)).toBe(false);
+      ids.add(f.id);
+      expect(f.title).toBeTruthy();
+      expect(f.caption).toBeTruthy();
+      expect(fs.existsSync(`public${f.image}`)).toBe(true);
+    });
   });
 });

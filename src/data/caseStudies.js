@@ -13,10 +13,149 @@ export const caseStudies = {
     dates: "[CONFIRM: start and end dates, e.g. 'Aug 2026 – Present']",
     hero: {
       // Put a screenshot at public/assets/kaifinn/web-feed.webp and set image to
-      // "/assets/kaifinn/web-feed.webp". Desktop capture of the public feed; other users' photos and names blurred.
+      // "/assets/kaifinn/web-feed.webp". Desktop capture of the public feed (1440x900).
       image: "/assets/kaifinn/web-feed.webp",
-      alt: "The public Kaifinn web feed on desktop, with other users' photos and names blurred",
+      alt: "The public Kaifinn web feed on desktop: a vertical post viewer with trending templates and articles in the right rail",
     },
+    // Screenshots of every page that works without logging in (1440x900, taken
+    // from the live site as a guest). Captions describe what is visible. "built"
+    // only repeats what the role notes above already say.
+    features: [
+      {
+        id: "feed-for-you",
+        title: "Home feed",
+        image: "/assets/kaifinn/pages/feed-for-you.webp",
+        caption:
+          'The guest "For you" feed: a full-height post viewer with like, comment, repost, save and share buttons, plus a search box, Trending templates and Trending articles in the right rail.',
+        built: "The feed, and server rendering for public pages.",
+      },
+      {
+        id: "feed-next-post",
+        title: "Scrolling the feed",
+        image: "/assets/kaifinn/pages/feed-next-post.webp",
+        caption:
+          "The next post in the feed, showing the author, how long ago it was posted, the reaction count and the action buttons.",
+      },
+      {
+        id: "post-detail-video",
+        title: "Post page: collage",
+        image: "/assets/kaifinn/pages/post-detail-video.webp",
+        caption:
+          "A single public post at its own address, with a collage, author, age and the same actions as the feed.",
+        built: "Server rendering for public posts.",
+      },
+      {
+        id: "post-detail-photo",
+        title: "Post page: photo",
+        image: "/assets/kaifinn/pages/post-detail-photo.webp",
+        caption:
+          "A photo post with a text overlay, and the author's avatar, name and age at the bottom.",
+      },
+      {
+        id: "post-comments",
+        title: "Comments",
+        image: "/assets/kaifinn/pages/post-comments.webp",
+        caption:
+          'The comments panel opens beside the post. This post has 0 comments, so it shows "No comments yet" and a comment box.',
+      },
+      {
+        id: "post-more-menu",
+        title: "Post menu",
+        image: "/assets/kaifinn/pages/post-more-menu.webp",
+        caption:
+          'The post\'s "..." menu offers "Use this template" and "Download".',
+      },
+      {
+        id: "nav-more-menu",
+        title: "Navigation",
+        image: "/assets/kaifinn/pages/nav-more-menu.webp",
+        caption:
+          'The left rail lists Home, Following, Courses, Articles and Friends. "More" opens Groups, Channel, Video, Music and Saved.',
+      },
+      {
+        id: "login-prompt",
+        title: "Log-in prompt",
+        image: "/assets/kaifinn/pages/login-prompt.webp",
+        caption:
+          'Trying to use a template as a guest opens a "Log in to Kaifinn" dialog with email or username, password, and Apple and Google buttons.',
+        built: "Sign-in with email, Google and Apple.",
+      },
+      {
+        id: "profile",
+        title: "Public profile",
+        image: "/assets/kaifinn/pages/profile.webp",
+        caption:
+          "A public profile with a cover photo, avatar, name, handle, following and follower counts, and a grid of posts showing views, likes and age.",
+        built: "Server rendering for public profiles.",
+      },
+      {
+        id: "articles-list",
+        title: "Articles",
+        image: "/assets/kaifinn/pages/articles-list.webp",
+        caption:
+          "The Articles page lists articles by people on Kaifinn, each with the author, a Follow button, a thumbnail, and like, comment and share counts.",
+      },
+      {
+        id: "article-detail",
+        title: "Article page",
+        image: "/assets/kaifinn/pages/article-detail.webp",
+        caption:
+          "An article with its cover image and text, and the author's card with Follow and View profile buttons in the right rail.",
+      },
+      {
+        id: "article-share",
+        title: "Share an article",
+        image: "/assets/kaifinn/pages/article-share.webp",
+        caption:
+          "The share sheet at the end of an article: Telegram, Facebook, Instagram, WhatsApp, X and Copy link.",
+      },
+      {
+        id: "login",
+        title: "Log in",
+        image: "/assets/kaifinn/pages/login.webp",
+        caption:
+          'The log-in page, with Email and Phone tabs, password, Forgot password, and Apple and Google buttons, beside a "Make it yours" panel with template previews.',
+        built: "Sign-in and sessions.",
+      },
+      {
+        id: "signup",
+        title: "Sign up",
+        image: "/assets/kaifinn/pages/signup.webp",
+        caption:
+          '"Create your Kaifinn account", with a Continue button and the same template panel.',
+        built: "Sign-in and sessions.",
+      },
+      {
+        id: "forgot-password",
+        title: "Reset password",
+        image: "/assets/kaifinn/pages/forgot-password.webp",
+        caption:
+          '"Reset your password": an email or username field and a button to send the reset.',
+      },
+      {
+        id: "feed-khmer",
+        title: "Khmer interface",
+        image: "/assets/kaifinn/pages/feed-khmer.webp",
+        caption:
+          "The feed with the interface in Khmer. No language switch is visible to guests, so this was captured by setting the site's language cookie.",
+        built: "The English, Khmer and Chinese interface (i18n).",
+      },
+      {
+        id: "feed-chinese",
+        title: "Chinese interface",
+        image: "/assets/kaifinn/pages/feed-chinese.webp",
+        caption: "The same feed with the interface in Simplified Chinese.",
+      },
+      {
+        id: "courses",
+        title: "Coming-soon pages",
+        image: "/assets/kaifinn/pages/courses.webp",
+        caption:
+          'Courses, Groups, Channel, Video and Music open placeholder pages that say "Coming soon".',
+      },
+    ],
+    featuresNote:
+      "[CONFIRM: which of these screens you built yourself and which were shared with teammates]",
     liveUrl: "https://kaifinn.com",
     problem:
       "Kaifinn is a social web app for users in Cambodia, with a feed, stories, posts and video, plus chat and calls. The web client had to feel like a fast single-page app for signed-in users, while keeping public posts and profiles server-rendered so they can be shared and found. [CONFIRM: one sentence on the goal or audience, in your own words]",
@@ -87,7 +226,7 @@ export const caseStudies = {
         src: "/assets/kaifinn/demo.mp4",
         poster: "/assets/kaifinn/demo-poster.jpg",
         caption:
-          "25-second screen recording of the web app on desktop: scrolling the public feed, then opening a public post. Other users' photos and names are blurred.",
+          "20-second screen recording of the web app on desktop: scrolling the public feed, then opening a public post.",
       },
     },
   },

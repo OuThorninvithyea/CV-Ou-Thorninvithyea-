@@ -10,10 +10,19 @@ describe("CaseStudy", () => {
   it("renders every section and highlights unresolved markers", () => {
     render(<CaseStudy study={caseStudies.kaifinn} onClose={() => {}} />);
     expect(screen.getByRole("dialog", { name: "Kaifinn" })).toBeInTheDocument();
-    ["Problem", "My role", "Stack", "Architecture", "Challenges and trade-offs", "Results", "Links"].forEach(
-      (h) => expect(screen.getByText(h)).toBeInTheDocument(),
-    );
-    expect(screen.getByRole("img", { name: /architecture/i })).toBeInTheDocument();
+    [
+      "Problem",
+      "My role",
+      "Stack",
+      "Features",
+      "Architecture",
+      "Challenges and trade-offs",
+      "Results",
+      "Links",
+    ].forEach((h) => expect(screen.getByText(h)).toBeInTheDocument());
+    expect(
+      screen.getByRole("img", { name: /architecture/i }),
+    ).toBeInTheDocument();
     expect(screen.getAllByTestId("confirm-marker").length).toBeGreaterThan(0);
     expect(screen.getByRole("link", { name: /live site/i })).toHaveAttribute(
       "href",
@@ -27,6 +36,21 @@ describe("CaseStudy", () => {
     expect(link).toHaveAttribute("href", "https://kaifinn.com");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
+
+  it("steps through the feature screenshots", async () => {
+    render(<CaseStudy study={caseStudies.kaifinn} onClose={() => {}} />);
+    const total = caseStudies.kaifinn.features.length;
+    expect(screen.getByText(`1 / ${total}`)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Next feature" }));
+    expect(screen.getByText(`2 / ${total}`)).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Previous feature" }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Previous feature" }),
+    );
+    expect(screen.getByText(`${total} / ${total}`)).toBeInTheDocument();
   });
 
   it("closes on Escape", async () => {
@@ -51,7 +75,9 @@ describe("Projects case study button", () => {
     render(<Projects />);
     await userEvent.click(screen.getByRole("button", { name: /case study/i }));
     expect(screen.getByRole("dialog", { name: "Kaifinn" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: /close case study/i }));
+    await userEvent.click(
+      screen.getByRole("button", { name: /close case study/i }),
+    );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 });
