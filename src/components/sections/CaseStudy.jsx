@@ -80,7 +80,14 @@ const CaseStudy = ({ study, onClose }) => {
               id={titleId}
               className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight"
             >
-              {study.title}
+              <a
+                href={study.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline underline-offset-4"
+              >
+                {study.title}
+              </a>
             </h3>
             <p className="mt-2 text-slate-600 dark:text-slate-400">
               <Text>{study.oneLiner}</Text>

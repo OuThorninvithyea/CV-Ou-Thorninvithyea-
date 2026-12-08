@@ -21,6 +21,14 @@ describe("CaseStudy", () => {
     );
   });
 
+  it("links the title to the live site in a new tab", () => {
+    render(<CaseStudy study={caseStudies.kaifinn} onClose={() => {}} />);
+    const link = screen.getByRole("link", { name: "Kaifinn" });
+    expect(link).toHaveAttribute("href", "https://kaifinn.com");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", expect.stringContaining("noopener"));
+  });
+
   it("closes on Escape", async () => {
     const onClose = vi.fn();
     render(<CaseStudy study={caseStudies.kaifinn} onClose={onClose} />);
@@ -30,6 +38,14 @@ describe("CaseStudy", () => {
 });
 
 describe("Projects case study button", () => {
+  it("links the Kaifinn card title to kaifinn.com in a new tab", () => {
+    window.location.hash = "";
+    render(<Projects />);
+    const link = screen.getByRole("link", { name: "Kaifinn" });
+    expect(link).toHaveAttribute("href", "https://kaifinn.com");
+    expect(link).toHaveAttribute("target", "_blank");
+  });
+
   it("opens and closes the Kaifinn case study", async () => {
     window.location.hash = "";
     render(<Projects />);

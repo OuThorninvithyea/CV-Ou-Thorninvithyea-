@@ -17,6 +17,7 @@ export const projects = [
       "Hybrid SSR: public pages server-rendered, signed-in app stays a SPA",
       "Sentry tunnel, releases and source maps, with CI on every pull request",
     ],
+    titleLink: "https://kaifinn.com",
     webDemo: "https://kaifinn.com",
     caseStudy: "kaifinn",
     icon: <Layers className="w-6 h-6" />,
