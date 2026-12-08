@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { X, ExternalLink, Lock, PlayCircle, Monitor } from "lucide-react";
 import useFocusTrap from "../../hooks/useFocusTrap";
 import ArchitectureDiagram from "./ArchitectureDiagram";
+import MacBookMockup from "../ui/MacBookMockup";
 
 const SPLIT = /(\[CONFIRM:[^\]]*\])/g;
 
@@ -99,40 +100,26 @@ const CaseStudy = ({ study, onClose }) => {
           </header>
 
           <div className="space-y-6">
-            <div className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 overflow-hidden shadow-sm">
-              <div
-                className="flex items-center gap-2 px-3 py-2 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900"
-                aria-hidden="true"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-                <span className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-600" />
-                <span className="ml-2 flex-1 truncate rounded-md bg-white dark:bg-slate-800 px-2 py-0.5 text-[11px] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-                  kaifinn.com
-                </span>
-              </div>
-              <div className="aspect-[16/10] bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-                {study.hero.image ? (
-                  <img
-                    src={study.hero.image}
-                    alt={study.hero.alt}
-                    loading="lazy"
-                    width="1440"
-                    height="900"
-                    className="w-full h-full object-cover object-top"
+            <MacBookMockup>
+              {study.hero.image ? (
+                <img
+                  src={study.hero.image}
+                  alt={study.hero.alt}
+                  loading="lazy"
+                  width="1440"
+                  height="900"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center p-3 text-center text-xs text-slate-500">
+                  <Monitor
+                    className="mx-auto mb-2"
+                    size={22}
+                    aria-hidden="true"
                   />
-                ) : (
-                  <div className="p-3 text-center text-xs text-slate-500 dark:text-slate-400">
-                    <Monitor
-                      className="mx-auto mb-2"
-                      size={22}
-                      aria-hidden="true"
-                    />
-                    <Text>{study.hero.placeholder}</Text>
-                  </div>
-                )}
-              </div>
-            </div>
+                  <Text>{study.hero.placeholder}</Text>
+                </div>
+              )}
+            </MacBookMockup>
 
             <div className="space-y-6">
               <section>
@@ -225,18 +212,21 @@ const CaseStudy = ({ study, onClose }) => {
             <section>
               <Label>Demo video</Label>
               <div className="flex flex-col sm:flex-row gap-4 items-start">
-                <video
-                  src={study.links.video.src}
-                  poster={study.links.video.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  preload="metadata"
-                  aria-label="Kaifinn demo: scrolling the public feed and opening a public post"
-                  className="w-full sm:w-[480px] rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800"
-                />
+                <div className="w-full sm:w-[480px] shrink-0">
+                  <MacBookMockup>
+                    <video
+                      src={study.links.video.src}
+                      poster={study.links.video.poster}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      preload="metadata"
+                      aria-label="Kaifinn demo: scrolling the public feed and opening a public post"
+                    />
+                  </MacBookMockup>
+                </div>
                 <p className="text-sm text-slate-600 dark:text-slate-400 sm:pt-2">
                   {study.links.video.caption}
                 </p>
