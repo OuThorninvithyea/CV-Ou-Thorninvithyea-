@@ -7,19 +7,19 @@ export const caseStudies = {
     id: "kaifinn",
     title: "Kaifinn",
     oneLiner:
-      "A mobile-first social app for users in Cambodia: feed, stories, posts, video, chat and calls.",
+      "A social web app for users in Cambodia: feed, stories, posts, video, chat and calls.",
     role: "Led the Nuxt frontend",
     company: "OTRES",
     dates: "[CONFIRM: start and end dates, e.g. 'Aug 2026 – Present']",
     hero: {
-      // Put a screenshot at public/assets/kaifinn/feed.webp and set image to
-      // "/assets/kaifinn/feed.webp". Use your own account; no other users' photos.
-      image: "/assets/kaifinn/feed.webp",
-      alt: "The public Kaifinn feed on a phone, with other users' photos and names blurred",
+      // Put a screenshot at public/assets/kaifinn/web-feed.webp and set image to
+      // "/assets/kaifinn/web-feed.webp". Desktop capture of the public feed; other users' photos and names blurred.
+      image: "/assets/kaifinn/web-feed.webp",
+      alt: "The public Kaifinn web feed on desktop, with other users' photos and names blurred",
     },
     liveUrl: "https://kaifinn.com",
     problem:
-      "Kaifinn is a mobile-first social app for users in Cambodia, with a feed, stories, posts and video, plus chat and calls. The web client had to feel like a fast single-page app for signed-in users, while keeping public posts and profiles server-rendered so they can be shared and found. [CONFIRM: one sentence on the goal or audience, in your own words]",
+      "Kaifinn is a social web app for users in Cambodia, with a feed, stories, posts and video, plus chat and calls. The web client had to feel like a fast single-page app for signed-in users, while keeping public posts and profiles server-rendered so they can be shared and found. [CONFIRM: one sentence on the goal or audience, in your own words]",
     roleBullets: [
       "Built features in the Nuxt 4 client: sign-in (email, Google, Apple) and sessions, the feed, the post composer, stories with archive and highlights, notifications, chat and 1:1 voice and video calls.",
       "Set up the hybrid rendering, error monitoring and CI described below.",
@@ -87,7 +87,7 @@ export const caseStudies = {
         src: "/assets/kaifinn/demo.mp4",
         poster: "/assets/kaifinn/demo-poster.jpg",
         caption:
-          "26-second screen recording: scrolling the public feed, then opening a public post. Other users' photos and names are blurred.",
+          "25-second screen recording of the web app on desktop: scrolling the public feed, then opening a public post. Other users' photos and names are blurred.",
       },
     },
   },

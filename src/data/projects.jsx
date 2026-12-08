@@ -4,7 +4,7 @@ export const projects = [
   {
     title: "Kaifinn",
     description:
-      "Mobile-first social app for users in Cambodia: feed, stories, posts, video, chat and calls. I worked on the Nuxt 4 web client at OTRES, including server rendering, Sentry monitoring and CI. Codebase is private; case study below.",
+      "Social web app for users in Cambodia: feed, stories, posts, video, chat and calls. I worked on the Nuxt 4 web client at OTRES, including server rendering, Sentry monitoring and CI. Codebase is private; case study below.",
     technologies: [
       "Nuxt 4",
       "Vue 3",
