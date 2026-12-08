@@ -2,6 +2,27 @@ import { Code, Zap, Database, Layers } from "lucide-react";
 
 export const projects = [
   {
+    title: "Kaifinn",
+    description:
+      "Mobile-first social app for users in Cambodia: feed, stories, posts, video, chat and calls. I worked on the Nuxt 4 web client at OTRES, including server rendering, Sentry monitoring and CI. Codebase is private; case study below.",
+    technologies: [
+      "Nuxt 4",
+      "Vue 3",
+      "TypeScript",
+      "Sentry",
+      "Cloudflare",
+      "Playwright",
+    ],
+    features: [
+      "Hybrid SSR: public pages server-rendered, signed-in app stays a SPA",
+      "Sentry tunnel, releases and source maps, with CI on every pull request",
+    ],
+    webDemo: "https://kaifinn.com",
+    caseStudy: "kaifinn",
+    icon: <Layers className="w-6 h-6" />,
+    gradient: "from-fuchsia-500 to-indigo-600",
+  },
+  {
     title: "Condo Booking System",
     description:
       "Hourly booking system for my own condo in Phnom Penh, currently in progress and running on a test server. Guests book on the website with no account, pay a Bakong KHQR code for the exact amount through CutLuy, and receive a time-limited door code on Telegram once the payment is confirmed. Codebase is private; details available on request.",

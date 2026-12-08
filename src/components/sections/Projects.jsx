@@ -1,7 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github, ArrowUpRight, Folder, CheckCircle } from "lucide-react";
+import { ExternalLink, Github, ArrowUpRight, Folder, CheckCircle, BookOpen } from "lucide-react";
 import { projects } from "../../data/projects";
+import { caseStudies } from "../../data/caseStudies";
+import CaseStudy from "./CaseStudy";
+
+const hashToStudy = () => {
+  const match = window.location.hash.match(/^#case-study-(.+)$/);
+  return match && caseStudies[match[1]] ? match[1] : null;
+};
 
 const ProjectVideo = ({ src, poster, title }) => {
   const containerRef = useRef(null);
@@ -46,6 +53,24 @@ const ProjectVideo = ({ src, poster, title }) => {
 };
 
 const Projects = () => {
+  const [openStudy, setOpenStudy] = useState(hashToStudy);
+
+  useEffect(() => {
+    const onHash = () => setOpenStudy(hashToStudy());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  const openCaseStudy = (id) => {
+    window.history.replaceState(null, "", `#case-study-${id}`);
+    setOpenStudy(id);
+  };
+
+  const closeCaseStudy = () => {
+    window.history.replaceState(null, "", `${window.location.pathname}#projects`);
+    setOpenStudy(null);
+  };
+
   return (
     <section id="projects" className="py-16 lg:py-24 border-t border-slate-200 dark:border-slate-800">
       <motion.p
@@ -191,6 +216,15 @@ const Projects = () => {
                 )}
 
                 <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  {project.caseStudy && caseStudies[project.caseStudy] && (
+                    <button
+                      type="button"
+                      onClick={() => openCaseStudy(project.caseStudy)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary-600 text-white hover:bg-primary-700 transition-colors"
+                    >
+                      <BookOpen size={12} /> Case study
+                    </button>
+                  )}
                   {project.webDemo && (
                     <a
                       href={project.webDemo}
@@ -250,6 +284,9 @@ const Projects = () => {
           <ArrowUpRight size={14} className="opacity-60" />
         </a>
       </motion.div>
+      {openStudy && (
+        <CaseStudy study={caseStudies[openStudy]} onClose={closeCaseStudy} />
+      )}
     </section>
   );
 };

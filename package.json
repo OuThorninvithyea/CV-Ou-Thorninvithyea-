@@ -18,7 +18,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run test && npm run build"
+    "check": "npm run test && npm run build",
+    "check:case-study": "node scripts/check-case-study.mjs"
   },
   "engines": {
     "node": "22.x"
