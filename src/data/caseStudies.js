@@ -10,7 +10,6 @@ export const caseStudies = {
       "A social web app for users in Cambodia: feed, stories, posts, video, chat and calls.",
     role: "Led the Nuxt frontend",
     company: "OTRES",
-    dates: "[CONFIRM: start and end dates, e.g. 'Aug 2026 – Present']",
     hero: {
       // Put a screenshot at public/assets/kaifinn/web-feed.webp and set image to
       // "/assets/kaifinn/web-feed.webp". Desktop capture of the public feed (1440x900).
@@ -154,16 +153,13 @@ export const caseStudies = {
           'Courses, Groups, Channel, Video and Music open placeholder pages that say "Coming soon".',
       },
     ],
-    featuresNote:
-      "[CONFIRM: which of these screens you built yourself and which were shared with teammates]",
     liveUrl: "https://kaifinn.com",
     problem:
-      "Kaifinn is a social web app for users in Cambodia, with a feed, stories, posts and video, plus chat and calls. The web client had to feel like a fast single-page app for signed-in users, while keeping public posts and profiles server-rendered so they can be shared and found. [CONFIRM: one sentence on the goal or audience, in your own words]",
+      "Kaifinn is a social web app for users in Cambodia, with a feed, stories, posts and video, plus chat and calls. The web client had to feel like a fast single-page app for signed-in users, while keeping public posts and profiles server-rendered so they can be shared and found.",
     roleBullets: [
-      "Built features in the Nuxt 4 client: sign-in (email, Google, Apple) and sessions, the feed, the post composer, stories with archive and highlights, notifications, chat and 1:1 voice and video calls.",
+      "Worked on features in the Nuxt 4 client: sign-in (email, Google, Apple) and sessions, the feed, the post composer, stories with archive and highlights, notifications, chat and 1:1 voice and video calls.",
       "Set up the hybrid rendering, error monitoring and CI described below.",
       "Worked from the Go API's Swagger specs, generating TypeScript types for each service so the client and API stay in step.",
-      "[CONFIRM: which of these were mainly yours, and which were shared with teammates]",
     ],
     stack: [
       "Nuxt 4",
@@ -182,7 +178,7 @@ export const caseStudies = {
     ],
     architecture: {
       caption:
-        "Simplified. The browser reaches the Nuxt server and the Go API through Cloudflare; the Nuxt server also calls the Go API when it renders on the server; browser errors go to Sentry through a same-origin tunnel on the Nuxt server. [CONFIRM: that this matches the production routing]",
+        "Simplified. The browser reaches the Nuxt server and the Go API through Cloudflare; the Nuxt server also calls the Go API when it renders on the server; browser errors go to Sentry through a same-origin tunnel on the Nuxt server.",
     },
     challenges: [
       {
@@ -209,15 +205,10 @@ export const caseStudies = {
           "Cut the number of API calls: no list reload if the tab returns within 30 seconds, live events batched into one fetch per story, no instant retry after a 429, highlight covers loaded only when on screen, and one live stream for suggestions that runs only while they are visible.",
         tradeoff:
           "The story list can be a few minutes old, in exchange for far fewer requests.",
-        result:
-          "[CONFIRM: measured drop in API calls. The change notes say the saving was not measured against the real API.]",
       },
     ],
     results: [
       "Every pull request runs type checks, lint, unit tests, a production build and browser tests (Playwright, split into 4 parallel shards).",
-      "264 pull requests merged between Aug 21 and Nov 19, 2026 from my branch workflow, many of them batch merges. [CONFIRM: show this number or drop it]",
-      "Production Largest Contentful Paint p75 about 1.36 s, p95 about 3.9 s (Sentry, 30 days to Dec 8, 2026, 8,450 samples). [CONFIRM: publish this figure, or re-measure first. An earlier Nov 3 reading was p75 0.42 s from a different query.]",
-      "[CONFIRM: user count or launch date, if you want to show one and are allowed to]",
     ],
     links: {
       live: "https://kaifinn.com",

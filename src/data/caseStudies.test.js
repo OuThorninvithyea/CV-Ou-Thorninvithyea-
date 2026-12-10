@@ -19,7 +19,7 @@ describe("case studies", () => {
     expect(study.title).toBeTruthy();
     expect(study.oneLiner).toBeTruthy();
     expect(study.role).toBeTruthy();
-    expect(study.dates).toBeTruthy();
+    expect(study.dates).toBeUndefined();
     expect(study.problem).toBeTruthy();
     expect(study.stack.length).toBeGreaterThan(0);
     expect(study.architecture.caption).toBeTruthy();
@@ -28,7 +28,6 @@ describe("case studies", () => {
     study.challenges.forEach((c) => {
       expect(c.decision).toBeTruthy();
       expect(c.tradeoff).toBeTruthy();
-      expect(c.result).toBeTruthy();
     });
     expect(study.results.length).toBeGreaterThan(0);
     expect(study.links.live).toBe("https://kaifinn.com");
@@ -58,5 +57,10 @@ describe("case studies", () => {
       expect(f.caption).toBeTruthy();
       expect(fs.existsSync(`public${f.image}`)).toBe(true);
     });
+  });
+
+  it("has no unresolved [CONFIRM] markers", async () => {
+    const { CONFIRM_PATTERN } = await import("./caseStudies");
+    expect(text).not.toMatch(CONFIRM_PATTERN);
   });
 });

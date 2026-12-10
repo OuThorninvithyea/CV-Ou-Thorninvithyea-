@@ -95,8 +95,7 @@ const CaseStudy = ({ study, onClose }) => {
               <Text>{study.oneLiner}</Text>
             </p>
             <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
-              <Text>{study.role}</Text> · {study.company} ·{" "}
-              <Text>{study.dates}</Text>
+              <Text>{study.role}</Text> · {study.company}
             </p>
           </header>
 
@@ -193,16 +192,18 @@ const CaseStudy = ({ study, onClose }) => {
                       ["What I did", c.decision],
                       ["Trade-off", c.tradeoff],
                       ["Result", c.result],
-                    ].map(([term, text]) => (
-                      <div key={term}>
-                        <dt className="inline font-medium text-slate-900 dark:text-slate-100">
-                          {term}:{" "}
-                        </dt>
-                        <dd className="inline">
-                          <Text>{text}</Text>
-                        </dd>
-                      </div>
-                    ))}
+                    ]
+                      .filter(([, text]) => text)
+                      .map(([term, text]) => (
+                        <div key={term}>
+                          <dt className="inline font-medium text-slate-900 dark:text-slate-100">
+                            {term}:{" "}
+                          </dt>
+                          <dd className="inline">
+                            <Text>{text}</Text>
+                          </dd>
+                        </div>
+                      ))}
                   </dl>
                 </article>
               ))}

@@ -7,7 +7,7 @@ import Projects from "./Projects";
 import { caseStudies } from "../../data/caseStudies";
 
 describe("CaseStudy", () => {
-  it("renders every section and highlights unresolved markers", () => {
+  it("renders every section and shows no unresolved [CONFIRM] markers", () => {
     render(<CaseStudy study={caseStudies.kaifinn} onClose={() => {}} />);
     expect(screen.getByRole("dialog", { name: "Kaifinn" })).toBeInTheDocument();
     [
@@ -23,7 +23,8 @@ describe("CaseStudy", () => {
     expect(
       screen.getByRole("img", { name: /architecture/i }),
     ).toBeInTheDocument();
-    expect(screen.getAllByTestId("confirm-marker").length).toBeGreaterThan(0);
+    expect(screen.queryAllByTestId("confirm-marker")).toHaveLength(0);
+    expect(screen.getByRole("dialog").textContent).not.toMatch(/CONFIRM/);
     expect(screen.getByRole("link", { name: /live site/i })).toHaveAttribute(
       "href",
       "https://kaifinn.com",
