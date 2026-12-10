@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Briefcase, MapPin, Calendar, CheckCircle } from "lucide-react";
+import { Briefcase, MapPin, Calendar, CheckCircle, Award, ExternalLink } from "lucide-react";
 import { experience, historyTimeline } from "../../data/experience";
 
 const Experience = () => {
@@ -85,6 +85,21 @@ const Experience = () => {
                 ))}
               </ul>
             </div>
+
+            {job.certificate && (
+              <div className="mt-5 ml-9">
+                <a
+                  href={job.certificate.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors"
+                >
+                  <Award size={12} aria-hidden="true" />
+                  {job.certificate.label}
+                  <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              </div>
+            )}
 
             <div className="flex flex-wrap gap-1.5 mt-5 ml-9">
               {job.technologies.map((tech) => (

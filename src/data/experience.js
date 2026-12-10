@@ -1,6 +1,10 @@
 export const experience = [
   {
     id: "otres",
+    certificate: {
+      label: "Internship Certificate",
+      url: "https://drive.google.com/file/d/1ktqc4nV565BGD3Ts31VcV9Ap_5ck0HwM/view",
+    },
     company: "OTRES",
     role: "Software Engineer",
     period: "2026 — Present",
