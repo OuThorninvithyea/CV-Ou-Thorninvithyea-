@@ -7,7 +7,7 @@ export const experience = [
     },
     company: "OTRES",
     role: "Software Engineer",
-    period: "2026 — Present",
+    period: "Jul 2026 — Present",
     location: "Phnom Penh, Cambodia",
     description:
       "Full-stack development at a Cambodian tech startup building the country's first integrated social media platform. Working across the stack from database design to mobile interfaces as part of a multi-product ecosystem including taxi-hailing and e-learning.",
